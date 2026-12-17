@@ -1,0 +1,14 @@
+{
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    {"name": "latexmk (pdfLaTeX)", "tools": ["latexmk-pdf"]},
+    {"name": "latexmk (XeLaTeX)", "tools": ["latexmk-xe"]}
+  ],
+  "latex-workshop.latex.tools": [
+    {"name": "latexmk-pdf", "command": "latexmk", "args": ["-pdf", "-synctex=1", "-outdir=%OUTDIR%", "%DOC%"]},
+    {"name": "latexmk-xe", "command": "latexmk", "args": ["-xelatex", "-synctex=1", "-outdir=%OUTDIR%", "%DOC%"]}
+  ]
+}

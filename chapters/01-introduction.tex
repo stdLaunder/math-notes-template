@@ -1,0 +1,60 @@
+% !TeX root = ../main.tex
+\chapter{Введение}
+\section{Основные определения}
+
+\begin{definition}[Группа]\label{def:group}
+    Группой называется множество $G$ с ассоциативной бинарной
+    операцией, нейтральным элементом и обратным к каждому элементу.
+\end{definition}
+
+\begin{remark}
+    В определении \ref{def:group} нейтральный элемент и обратные элементы
+    определяются однозначно.
+\end{remark}
+
+\begin{example}[Целые числа]\label{ex:integers}
+    $(\ZZ,+)$ является группой с нейтральным элементом $0$.
+\end{example}
+
+\begin{proposition}[Единственность единицы]\label{prop:identity}
+    Нейтральный элемент группы единственен.
+\end{proposition}
+\begin{proof}
+    Если $e$ и $e'$ --- нейтральные элементы, то $e=ee'=e'$.
+\end{proof}
+
+\section{Примеры оформления}
+\begin{theorem}[Сокращение]\label{thm:cancellation}
+    Для любых $a,b,c\in G$ из $ab=ac$ следует $b=c$.
+\end{theorem}
+\begin{proofidea}
+    Достаточно умножить обе части слева на $a^{-1}$.
+\end{proofidea}
+\begin{deferredproof}{thm:cancellation}
+    По ассоциативности операции
+    \[
+       b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}(ac)=(a^{-1}a)c=c.
+    \]
+\end{deferredproof}
+
+\begin{corollary}
+    Левый сдвиг $x\mapsto ax$ является инъекцией.
+\end{corollary}
+
+\begin{deferreddetail}[Коммутативная диаграмма]{detail:diagram}
+    Здесь можно разместить дополнительные выкладки и диаграммы:
+    \[
+    \begin{tikzcd}[ampersand replacement=\&]
+       G \arrow[r,"L_a"] \arrow[dr,"\id_G"'] \& G \arrow[d,"L_{a^{-1}}"] \\
+       \& G
+    \end{tikzcd}
+    \]
+\end{deferreddetail}
+
+\begin{problem}[1.1]\label{prob:inverse}
+    Докажите, что $(ab)^{-1}=b^{-1}a^{-1}$.
+\end{problem}
+
+\begin{exercise}
+    Сформулируйте аналог теоремы \ref{thm:cancellation} для правого сдвига.
+\end{exercise}

@@ -1,0 +1,160 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ms}[2026/12/17 Mathematical notes template]
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T2A]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+\else
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{CMU Serif}{\setmainfont{CMU Serif}}{\setmainfont{DejaVu Serif}}
+\fi
+\RequirePackage[english,russian,shorthands=off]{babel}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{eulervm}
+\RequirePackage[a4paper,margin=24mm,top=25mm,bottom=28mm]{geometry}
+\RequirePackage{graphicx,booktabs,enumitem}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{tikz,tikz-cd}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+\RequirePackage{aliascnt}
+\RequirePackage{cleveref}
+\definecolor{msblue}{HTML}{315D80}
+\definecolor{msgreen}{HTML}{205C43}
+\definecolor{msgray}{HTML}{555C61}
+\hypersetup{colorlinks=true,linkcolor=msgreen,citecolor=msgreen,urlcolor=msblue,unicode=true}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\setlist{nosep}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter. #1}{}}
+% A single counter for all mathematical statements, reset each section.
+\newtheoremstyle{msdefinition}{0pt}{0pt}{\normalfont}{}{\bfseries\color{msblue}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{msblue}(#3)}}
+\newtheoremstyle{msresult}{0pt}{0pt}{\normalfont}{}{\bfseries\color{msgreen}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{msgreen}(#3)}}
+\newtheoremstyle{msneutral}{4pt}{4pt}{\normalfont}{}{\bfseries\color{msgray}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{msgray}(#3)}}
+\theoremstyle{msdefinition}
+\newtheorem{definition}{Определение}[section]
+\newaliascnt{notation}{definition}
+\newtheorem{notation}[notation]{Обозначение}
+\aliascntresetthe{notation}
+\theoremstyle{msresult}
+\newaliascnt{theorem}{definition}
+\newtheorem{theorem}[theorem]{Теорема}
+\aliascntresetthe{theorem}
+\newaliascnt{lemma}{definition}
+\newtheorem{lemma}[lemma]{Лемма}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{definition}
+\newtheorem{proposition}[proposition]{Предложение}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{definition}
+\newtheorem{corollary}[corollary]{Следствие}
+\aliascntresetthe{corollary}
+\newaliascnt{problem}{definition}
+\newtheorem{problem}[problem]{Задача}
+\aliascntresetthe{problem}
+\theoremstyle{msneutral}
+\newaliascnt{example}{definition}
+\newtheorem{example}[example]{Пример}
+\aliascntresetthe{example}
+\newaliascnt{remark}{definition}
+\newtheorem{remark}[remark]{Замечание}
+\aliascntresetthe{remark}
+\newaliascnt{exercise}{definition}
+\newtheorem{exercise}[exercise]{Упражнение}
+\aliascntresetthe{exercise}
+\newaliascnt{axiom}{definition}
+\newtheorem{axiom}[axiom]{Аксиома}
+\aliascntresetthe{axiom}
+\tcbset{msbase/.style={enhanced jigsaw,breakable,sharp corners,boxrule=0pt,leftrule=1.5pt,boxsep=0pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=7pt,after skip=7pt},msdef/.style={msbase,colframe=msblue,colback=msblue!5},msres/.style={msbase,colframe=msgreen,colback=msgreen!5},msex/.style={msbase,colframe=msgray,colback=white,boxrule=.35pt,leftrule=1.5pt}}
+\tcolorboxenvironment{definition}{msdef}
+\tcolorboxenvironment{notation}{msdef}
+\tcolorboxenvironment{theorem}{msres}
+\tcolorboxenvironment{lemma}{msres}
+\tcolorboxenvironment{proposition}{msres}
+\tcolorboxenvironment{corollary}{msres}
+\tcolorboxenvironment{problem}{msres}
+\tcolorboxenvironment{example}{msex}
+\tcolorboxenvironment{axiom}{msdef}
+\addto\captionsrussian{\renewcommand{\proofname}{Доказательство}}
+\newenvironment{proofidea}{\par\noindent\textit{Идея доказательства.}\ }{\par}
+\newenvironment{solution}{\par\noindent\textit{Решение.}\ }{\hfill\ensuremath{\square}\par}
+% Explicit names for cleveref (the shared amsthm counter is tracked by cleveref).
+\crefname{definition}{определение}{определения}\Crefname{definition}{Определение}{Определения}
+\crefname{notation}{обозначение}{обозначения}\Crefname{notation}{Обозначение}{Обозначения}
+\crefname{theorem}{теорема}{теоремы}\Crefname{theorem}{Теорема}{Теоремы}
+\crefname{lemma}{лемма}{леммы}\Crefname{lemma}{Лемма}{Леммы}
+\crefname{proposition}{предложение}{предложения}\Crefname{proposition}{Предложение}{Предложения}
+\crefname{corollary}{следствие}{следствия}\Crefname{corollary}{Следствие}{Следствия}
+\crefname{example}{пример}{примеры}\Crefname{example}{Пример}{Примеры}
+\crefname{remark}{замечание}{замечания}\Crefname{remark}{Замечание}{Замечания}
+\crefname{exercise}{упражнение}{упражнения}\Crefname{exercise}{Упражнение}{Упражнения}
+\crefname{problem}{задача}{задачи}\Crefname{problem}{Задача}{Задачи}
+\crefname{axiom}{аксиома}{аксиомы}\Crefname{axiom}{Аксиома}{Аксиомы}
+% Deferred material: keep the original syntax, collect bodies without expansion.
+\ExplSyntaxOn
+\seq_new:N \g_ms_deferred_seq
+\NewDocumentEnvironment{deferredproof}{m +b}{
+  \par\noindent\hyperref[ms:proof:#1]{Полное~доказательство~$\to$~стр.~\pageref*{ms:proof:#1}}\par
+  \seq_gput_right:Nn \g_ms_deferred_seq {\ms_print_proof:nn{#1}{#2}}
+}{}
+\cs_new_protected:Npn \ms_print_proof:nn #1#2 {
+  \section*{Доказательство~утверждения~\ref*{#1}}
+  \phantomsection\label{ms:proof:#1}
+  \noindent\hyperref[#1]{$\leftarrow$~К~основному~тексту}\par\medskip
+  \begin{proof}#2\end{proof}
+}
+\NewDocumentEnvironment{deferreddetail}{O{Уточнение} m +b}{
+  \par\phantomsection\label{ms:back:#2}\noindent
+  \hyperref[#2]{#1~$\to$~стр.~\pageref*{#2}}\par
+  \seq_gput_right:Nn \g_ms_deferred_seq {\ms_print_detail:nnn{#1}{#2}{#3}}
+}{}
+\cs_new_protected:Npn \ms_print_detail:nnn #1#2#3 {
+  \section*{#1}\phantomsection\label{#2}
+  \noindent\hyperref[ms:back:#2]{$\leftarrow$~К~основному~тексту}\par\medskip
+  #3\par
+}
+\NewDocumentCommand{\printdeferred}{}{
+  \seq_if_empty:NF \g_ms_deferred_seq {
+    \chapter{Подробные~доказательства~и~уточнения}
+    \seq_map_inline:Nn \g_ms_deferred_seq {##1}
+    \seq_gclear:N \g_ms_deferred_seq
+  }
+}
+\ExplSyntaxOff
+% General mathematical notation (add subject-specific macros in macros.tex).
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\cat}[1]{\mathcal{#1}}
+\newcommand{\opcat}[1]{#1^{\mathrm{op}}}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\NewDocumentCommand{\homset}{o m m}{\Hom\IfValueT{#1}{_{#1}}(#2,#3)}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Grp}{\mathbf{Grp}}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\Cat}{\mathbf{Cat}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Ring}{\mathbf{Ring}}
+\newcommand{\xto}[1]{\xrightarrow{#1}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\endinput

@@ -1,0 +1,23 @@
+name: Build notes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-lang-cyrillic texlive-fonts-recommended texlive-pictures texlive-science texlive-fonts-extra cm-super
+      - name: Compile
+        run: latexmk -pdf main.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notes-pdf
+          path: build/main.pdf
+          if-no-files-found: error

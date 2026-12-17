@@ -1,0 +1,21 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{ms}
+\input{macros}
+
+\title{Название курса\\[0.5em]\large Подробный конспект}
+\author{Имя автора}
+\date{\today}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+\input{chapters/01-introduction}
+% \input{chapters/02-next-chapter}
+
+\appendix
+\printdeferred
+% \input{chapters/appendix}
+\end{document}

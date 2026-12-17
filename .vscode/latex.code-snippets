@@ -1,0 +1,163 @@
+{
+  "definition": {
+    "prefix": "def",
+    "body": [
+      "\\begin{definition}[${1:Название}]",
+      "    \\label{def:${2:label}}",
+      "    $0",
+      "\\end{definition}"
+    ],
+    "description": "definition"
+  },
+  "theorem": {
+    "prefix": "thm",
+    "body": [
+      "\\begin{theorem}[${1:Название}]",
+      "    \\label{thm:${2:label}}",
+      "    $0",
+      "\\end{theorem}"
+    ],
+    "description": "theorem"
+  },
+  "lemma": {
+    "prefix": "lem",
+    "body": [
+      "\\begin{lemma}[${1:Название}]",
+      "    \\label{lem:${2:label}}",
+      "    $0",
+      "\\end{lemma}"
+    ],
+    "description": "lemma"
+  },
+  "proposition": {
+    "prefix": "prop",
+    "body": [
+      "\\begin{proposition}[${1:Название}]",
+      "    \\label{prop:${2:label}}",
+      "    $0",
+      "\\end{proposition}"
+    ],
+    "description": "proposition"
+  },
+  "corollary": {
+    "prefix": "cor",
+    "body": [
+      "\\begin{corollary}[${1:Название}]",
+      "    \\label{cor:${2:label}}",
+      "    $0",
+      "\\end{corollary}"
+    ],
+    "description": "corollary"
+  },
+  "example": {
+    "prefix": "ex",
+    "body": [
+      "\\begin{example}[${1:Название}]",
+      "    \\label{ex:${2:label}}",
+      "    $0",
+      "\\end{example}"
+    ],
+    "description": "example"
+  },
+  "remark": {
+    "prefix": "rem",
+    "body": [
+      "\\begin{remark}[${1:Название}]",
+      "    \\label{rem:${2:label}}",
+      "    $0",
+      "\\end{remark}"
+    ],
+    "description": "remark"
+  },
+  "exercise": {
+    "prefix": "exer",
+    "body": [
+      "\\begin{exercise}[${1:Название}]",
+      "    \\label{exer:${2:label}}",
+      "    $0",
+      "\\end{exercise}"
+    ],
+    "description": "exercise"
+  },
+  "problem": {
+    "prefix": "prob",
+    "body": [
+      "\\begin{problem}[${1:Название}]",
+      "    \\label{prob:${2:label}}",
+      "    $0",
+      "\\end{problem}"
+    ],
+    "description": "problem"
+  },
+  "notation": {
+    "prefix": "not",
+    "body": [
+      "\\begin{notation}[${1:Название}]",
+      "    \\label{not:${2:label}}",
+      "    $0",
+      "\\end{notation}"
+    ],
+    "description": "notation"
+  },
+  "axiom": {
+    "prefix": "ax",
+    "body": [
+      "\\begin{axiom}[${1:Название}]",
+      "    \\label{ax:${2:label}}",
+      "    $0",
+      "\\end{axiom}"
+    ],
+    "description": "axiom"
+  },
+  "proof": {
+    "prefix": "proof",
+    "body": [
+      "\\begin{proof}",
+      "    $0",
+      "\\end{proof}"
+    ]
+  },
+  "proofidea": {
+    "prefix": "proofidea",
+    "body": [
+      "\\begin{proofidea}",
+      "    $0",
+      "\\end{proofidea}"
+    ]
+  },
+  "solution": {
+    "prefix": "solution",
+    "body": [
+      "\\begin{solution}",
+      "    $0",
+      "\\end{solution}"
+    ]
+  },
+  "Deferred proof": {
+    "prefix": "dproof",
+    "body": [
+      "\\begin{deferredproof}{${1:thm:label}}",
+      "    $0",
+      "\\end{deferredproof}"
+    ]
+  },
+  "Deferred detail": {
+    "prefix": "ddetail",
+    "body": [
+      "\\begin{deferreddetail}[${1:Название}]{detail:${2:label}}",
+      "    $0",
+      "\\end{deferreddetail}"
+    ]
+  },
+  "TikZ diagram": {
+    "prefix": "tcd",
+    "body": [
+      "\\[",
+      "\\begin{tikzcd}",
+      "    ${1:A} \\arrow[r,\"${2:f}\"] & ${3:B}",
+      "$0",
+      "\\end{tikzcd}",
+      "\\]"
+    ]
+  }
+}
